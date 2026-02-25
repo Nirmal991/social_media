@@ -6,8 +6,7 @@ import { User } from "../models/user.model";
 import jwt from "jsonwebtoken";
 import { AccessTokenPayload } from "../types";
 import fs from "fs";
-import { upload } from "../middlewares/multer.middleware";
-import mongoose from "mongoose";
+import { sendMail } from "../utils/email";
 
 export const registerUser = async (req: Request, res: Response) => {
   console.log("REGISTER HIT");
@@ -73,6 +72,15 @@ export const registerUser = async (req: Request, res: Response) => {
     if (!createdUser) {
       throw new ApiError(500, "Something went wrong while creating the user");
     }
+
+    await sendMail(
+      email,
+      "Thank you for joining our community",
+      `<h2>Welcome, ${username} to "ConnectHub"</h2>
+      <p>Share your favorite photos 📸, 
+      ❤️ Like and comment on posts, 
+      👥 Connect with friends and discover new people </p>`
+    )
 
     const accessToken = createdUser.generateAccessToken();
     const refreshToken = createdUser.generateRefreshToken();

@@ -1,9 +1,10 @@
-import app from "./app";
 import dotenv from "dotenv";
-import connectDB from "./config/db";
 dotenv.config({
   path: "./.env",
 });
+import app from "./app";
+import connectDB from "./config/db";
+
 import http from "http";
 import { Server } from "socket.io";
 import { connectRedis } from "./config/redis";
@@ -48,7 +49,7 @@ io.on("connection", (socket) => {
 const startServer = async () => {
   try {
     await connectDB();
-    await connectRedis();
+    // await connectRedis();
 
     server.listen(port, () => {
       console.log(`Server running on port ${port}`);
