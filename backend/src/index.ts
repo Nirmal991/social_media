@@ -49,7 +49,7 @@ io.on("connection", (socket) => {
 const startServer = async () => {
   try {
     await connectDB();
-    // await connectRedis();
+    await connectRedis();
 
     server.listen(port, () => {
       console.log(`Server running on port ${port}`);
