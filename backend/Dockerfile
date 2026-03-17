@@ -13,4 +13,8 @@ RUN npm run build
 
 EXPOSE 4000
 
-CMD ["npm", "run", "dev"]
+# for production 
+# CMD ["npm", "run", "dev"]
+
+# for deploument
+CMD [ "node", "dist/index.js" ]
